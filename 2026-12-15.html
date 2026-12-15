@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日AI简报 | 2026-12-15</title>
+<style>
+  :root {
+    /* ===== Light: 杂志纸白 ===== */
+    --bg: #f3efe6;
+    --paper: #fbf9f3;
+    --ink: #1b1813;
+    --ink-soft: #5b554b;
+    --ink-dim: #8a8275;
+    --rule: #1b1813;
+    --rule-soft: rgba(27,24,19,0.14);
+    --accent: #9e2b25;          /* 刊红 */
+    --c1: #9e2b25;              /* 01 新名词 红 */
+    --c2: #1f5c4d;              /* 02 议题一 墨绿 */
+    --c3: #2b4f8a;              /* 03 议题二 蓝 */
+    --c4: #b06a1e;              /* 04 思考 橙 */
+    --card-bg: #fbf9f3;
+    --card-border: rgba(27,24,19,0.16);
+    --card-hover: rgba(27,24,19,0.05);
+    --lead-bg: #fbf9f3;
+    --term-bg: rgba(158,43,37,0.05);
+    --term-border: rgba(158,43,37,0.32);
+    --think-bg: rgba(176,106,30,0.06);
+    --think-border: rgba(176,106,30,0.38);
+    --nav-bg: #fbf9f3;
+    --nav-border: #1b1813;
+    --nav-text: #1b1813;
+    --link: #2b4f8a;
+    --watermark: #b3ab9c;
+    --serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', Georgia, 'Times New Roman', serif;
+    --sans: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* ===== Dark: 暖炭黑 ===== */
+      --bg: #16130e;
+      --paper: #1e1a14;
+      --ink: #ece5d8;
+      --ink-soft: #b3a994;
+      --ink-dim: #7d7461;
+      --rule: #ece5d8;
+      --rule-soft: rgba(236,229,216,0.14);
+      --accent: #e08a7a;
+      --c1: #e08a7a;
+      --c2: #6fae9a;
+      --c3: #8aa9d6;
+      --c4: #d9a35e;
+      --card-bg: #1e1a14;
+      --card-border: rgba(236,229,216,0.18);
+      --card-hover: rgba(236,229,216,0.06);
+      --lead-bg: #1e1a14;
+      --term-bg: rgba(224,138,122,0.08);
+      --term-border: rgba(224,138,122,0.34);
+      --think-bg: rgba(217,163,94,0.08);
+      --think-border: rgba(217,163,94,0.34);
+      --nav-bg: #1e1a14;
+      --nav-border: #ece5d8;
+      --nav-text: #ece5d8;
+      --link: #8aa9d6;
+      --watermark: #5d564a;
+    }
+  }
+  [data-theme="light"] {
+    --bg: #f3efe6; --paper: #fbf9f3; --ink: #1b1813; --ink-soft: #5b554b; --ink-dim: #8a8275;
+    --rule: #1b1813; --rule-soft: rgba(27,24,19,0.14); --accent: #9e2b25;
+    --c1: #9e2b25; --c2: #1f5c4d; --c3: #2b4f8a; --c4: #b06a1e;
+    --card-bg: #fbf9f3; --card-border: rgba(27,24,19,0.16); --card-hover: rgba(27,24,19,0.05);
+    --lead-bg: #fbf9f3; --term-bg: rgba(158,43,37,0.05); --term-border: rgba(158,43,37,0.32);
+    --think-bg: rgba(176,106,30,0.06); --think-border: rgba(176,106,30,0.38);
+    --nav-bg: #fbf9f3; --nav-border: #1b1813; --nav-text: #1b1813; --link: #2b4f8a; --watermark: #b3ab9c;
+  }
+  [data-theme="dark"] {
+    --bg: #16130e; --paper: #1e1a14; --ink: #ece5d8; --ink-soft: #b3a994; --ink-dim: #7d7461;
+    --rule: #ece5d8; --rule-soft: rgba(236,229,216,0.14); --accent: #e08a7a;
+    --c1: #e08a7a; --c2: #6fae9a; --c3: #8aa9d6; --c4: #d9a35e;
+    --card-bg: #1e1a14; --card-border: rgba(236,229,216,0.18); --card-hover: rgba(236,229,216,0.06);
+    --lead-bg: #1e1a14; --term-bg: rgba(224,138,122,0.08); --term-border: rgba(224,138,122,0.34);
+    --think-bg: rgba(217,163,94,0.08); --think-border: rgba(217,163,94,0.34);
+    --nav-bg: #1e1a14; --nav-border: #ece5d8; --nav-text: #ece5d8; --link: #8aa9d6; --watermark: #5d564a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.3s, color 0.3s;
+  }
+  .theme-toggle {
+    position: fixed; top: 14px; right: 14px; z-index: 1000;
+    background: var(--nav-bg); border: 1px solid var(--nav-border); color: var(--nav-text);
+    padding: 5px 11px; border-radius: 4px; font-size: 15px; cursor: pointer;
+    font-family: var(--sans); transition: all 0.2s; line-height: 1;
+  }
+  .theme-toggle:hover { background: var(--card-hover); }
+  .back-nav {
+    position: fixed; top: 14px; left: 14px; z-index: 1000;
+    background: var(--nav-bg); border: 1px solid var(--nav-border); color: var(--nav-text);
+    padding: 5px 12px; border-radius: 4px; font-size: 12px; text-decoration: none;
+    font-family: var(--sans); letter-spacing: 2px; transition: all 0.2s;
+  }
+  .back-nav:hover { background: var(--card-hover); }
+  @media (max-width: 640px) {
+    .back-nav { position: static; display: inline-block; margin: 16px 0 0 20px; }
+    .theme-toggle { top: auto; bottom: 18px; right: 14px; }
+  }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 20px 50px; }
+
+  /* ===== Masthead 报头 ===== */
+  .masthead {
+    text-align: center;
+    padding: 46px 0 18px;
+    border-top: 3px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 6px;
+  }
+  .masthead .kicker {
+    font-family: var(--sans); font-size: 11px; letter-spacing: 5px;
+    color: var(--ink-dim); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .masthead h1 {
+    font-family: var(--serif); font-weight: 700; font-size: 34px;
+    color: var(--ink); letter-spacing: 3px; line-height: 1.15;
+  }
+  .masthead .meta {
+    font-family: var(--sans); font-size: 12px; color: var(--ink-soft);
+    margin-top: 14px; letter-spacing: 1px;
+  }
+  .masthead .meta b { color: var(--accent); font-weight: 700; }
+
+  /* ===== 导读 lead ===== */
+  .lead {
+    font-family: var(--serif);
+    background: var(--lead-bg);
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    border-left: 3px solid var(--rule);
+    padding: 18px 22px; margin: 22px 0 30px;
+    font-size: 15px; color: var(--ink); line-height: 1.95;
+  }
+
+  /* ===== 栏目 ===== */
+  .section { margin-bottom: 34px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 12px;
+    border-bottom: 2px solid var(--rule); padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .sec-num {
+    font-family: var(--serif); font-size: 30px; font-weight: 700;
+    line-height: 1; color: var(--c2);
+  }
+  .sec-num-1 { color: var(--c1); }
+  .sec-num-2 { color: var(--c2); }
+  .sec-num-3 { color: var(--c3); }
+  .sec-num-4 { color: var(--c4); }
+  .sec-title {
+    font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink);
+    letter-spacing: 1px;
+  }
+
+  /* ===== 新名词词条 ===== */
+  .new-term {
+    background: var(--term-bg); border: 1px solid var(--term-border);
+    border-radius: 2px; padding: 16px 20px;
+  }
+  .new-term h3 {
+    font-family: var(--serif); font-size: 18px; color: var(--c1); margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .new-term p { font-size: 14px; color: var(--ink-soft); line-height: 1.85; }
+  .term-item { padding: 10px 0; border-bottom: 1px solid var(--term-border); }
+  .term-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .term-item:first-child { padding-top: 0; }
+  .term-item h4 {
+    font-family: var(--serif); font-size: 16px; color: var(--c1); margin-bottom: 5px; font-weight: 700;
+  }
+  .term-item p { font-size: 13px; color: var(--ink-soft); line-height: 1.8; }
+
+  /* ===== 双栏卡片网格 ===== */
+  .cards-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  @media (max-width: 640px) { .cards-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-top: 2px solid var(--c2); border-radius: 2px;
+    padding: 14px 16px; transition: background 0.2s;
+  }
+  .card:hover { background: var(--card-hover); }
+  .card h4 {
+    font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink);
+    margin-bottom: 6px; line-height: 1.5;
+  }
+  .card p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .card .source { font-size: 11px; color: var(--ink-dim); margin-top: 8px; }
+  .card .source a { color: var(--link); text-decoration: none; }
+  .card .source a:hover { text-decoration: underline; }
+
+  /* ===== 思考引用块 ===== */
+  .thinking {
+    background: var(--think-bg); border-left: 3px solid var(--c4);
+    border-radius: 2px; padding: 16px 20px;
+    font-family: var(--serif); font-size: 15px; color: var(--ink); line-height: 1.95;
+  }
+  .thinking p { font-style: italic; }
+
+  .music-note {
+    font-family: var(--sans); font-size: 13px;
+    background: rgba(176,106,30,0.08); border-left: 3px solid var(--c4);
+    padding: 10px 16px; margin: 20px 0 0; color: var(--ink); line-height: 1.7;
+  }
+  .music-note b { color: var(--c4); }
+  .music-note-empty { opacity: 0.65; }
+  .music-badge { font-size: 12px; }
+  .byline-tag { font-size: 11px; color: var(--c4); border: 1px solid var(--rule-soft); padding: 0 5px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+  .rel { font-size: 11px; margin-right: 2px; }
+
+  /* ===== 交互巧思 ===== */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--accent); z-index: 2000; transition: width .08s linear;
+  }
+  .card, .new-term, .term-item { position: relative; }
+  .card h4, .new-term h3, .term-item h4 { padding-right: 24px; }
+  .star-btn {
+    position: absolute; top: 7px; right: 7px; z-index: 3;
+    background: transparent; border: none; cursor: pointer;
+    font-size: 16px; line-height: 1; color: var(--ink-dim);
+    padding: 2px 4px; transition: transform .15s, color .15s;
+  }
+  .star-btn:hover { color: var(--accent); transform: scale(1.18); }
+  .star-btn.on { color: var(--accent); }
+  .star-btn.pop { animation: starPop .35s ease; }
+  @keyframes starPop {
+    0% { transform: scale(1); } 40% { transform: scale(1.55); } 100% { transform: scale(1); }
+  }
+  .back-nav .star-count {
+    display: inline-block; min-width: 16px; margin-left: 4px; padding: 0 5px;
+    background: var(--accent); color: #fff; border-radius: 999px;
+    font-size: 10px; line-height: 16px; text-align: center; vertical-align: middle;
+  }
+  .back-nav::before {
+    content: '‹'; margin-right: 4px; display: inline-block; transition: transform .2s;
+  }
+  .back-nav:hover::before { transform: translateX(-3px); }
+  .theme-toggle { transition: background .2s, transform .45s ease; }
+  .theme-toggle:active { transform: scale(0.88); }
+  .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; }
+  .filter-label { font-size: 11px; color: var(--ink-dim); letter-spacing: 1px; margin-right: 2px; }
+  .filter-chip {
+    font-family: var(--sans); font-size: 12px; cursor: pointer; user-select: none;
+    background: var(--card-bg); border: 1px solid var(--card-border); color: var(--ink-soft);
+    padding: 4px 12px; border-radius: 999px; transition: all .18s;
+  }
+  .filter-chip:hover { background: var(--card-hover); }
+  .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card.dim { opacity: 0.26; pointer-events: none; filter: grayscale(0.7); }
+  @keyframes musicPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .music-note:not(.music-note-empty) b { animation: musicPulse 2.6s ease-in-out infinite; }
+
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+    padding: 10px 8px; background: var(--paper);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .topnav a {
+    color: var(--ink-soft); text-decoration: none; font-family: var(--sans);
+    font-size: 13px; padding: 4px 13px; border-radius: 999px; transition: all .18s;
+  }
+  .topnav a:hover { background: var(--rule-soft); color: var(--ink); }
+  .topnav a.active { background: var(--accent); color: #fff; }
+  .nav-star {
+    display: inline-block; min-width: 16px; text-align: center;
+    background: var(--accent); color: #fff; border-radius: 999px;
+    font-size: 11px; padding: 0 5px; margin-left: 2px;
+  }
+  .back-nav { position: fixed; top: 52px; left: 14px; z-index: 60;
+    background: var(--paper); border: 1px solid var(--rule); color: var(--ink);
+    padding: 4px 12px; border-radius: 4px; font-size: 13px; text-decoration: none;
+    font-family: var(--sans); transition: all .2s; }
+  .back-nav:hover { background: var(--rule-soft); transform: translateX(-3px); }
+
+  .watermark {
+    text-align: center; color: var(--watermark); font-size: 11px;
+    padding: 30px 0 8px; letter-spacing: 2px; font-family: var(--sans);
+  }
+  .card p a { color: var(--link); text-decoration: none; }
+  .card p a:hover { text-decoration: underline; }
+  .card p, .card h4 { overflow-wrap: anywhere; word-break: break-word; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<a href="https://chloee926.github.io/ai-daily/index.html" class="back-nav">‹ 目录</a>
+<nav class="topnav">
+  <a href="index.html">目录</a>
+  <a href="favorites.html">我的关注 <span class="nav-star" id="starCount">0</span></a>
+  <a href="lexicon.html">词典</a>
+  <a href="board.html">看板</a>
+  <a href="papers.html">论文</a>
+</nav>
+<button class="theme-toggle" onclick="toggleTheme()" title="切换深色 / 浅色" aria-label="切换主题">🌙</button>
+<div class="container">
+  <header class="masthead">
+    <div class="kicker">AI 行业事件 &middot; 人才动态 &middot; TME 招聘</div>
+    <h1>AI 行业与人才日报</h1>
+    <div class="meta">2026-12-15 &middot; 星期二 &middot; <b>第 168 期</b></div>
+  </header>
+    <div class="lead">今天这批消息在回答同一个问题——AI 智能体怎么从「会说」走到「会动手」。谷歌 Gemini Agent 能替你打电话、查库存、用通用商务协议下单结账，OpenAI Skydive 用语音把操控电脑的速度提到最高 26 倍，DeepSeek 新版也在强化电脑操作。🎵 Suno v6.1 把人声和分轨做干净，新西兰则从今天起把纯 AI 歌曲挡在榜单外。对 TME 招聘最值得带走的一句是：当「操作软件」被智能体接管，岗位价值正从「会用工具」移到「能定义目标、把系统装进业务并对结果负责」——甲骨文裁完员专招前线部署工程师，就是最直白的注脚。</div>
+    <section class="section sec-nw">
+    <div class="sec-head">
+      <span class="sec-num sec-num-1">01</span>
+      <h2 class="sec-title">AI 新名词</h2>
+    </div>
+    <div class="new-term">
+      <div class="term-item" id="2026-12-15-nw-0"><button class="star-btn" data-key="2026-12-15-nw-0" aria-label="关注这条">☆</button><h4>CUA（电脑操作智能体）</h4><p>让模型像人一样看屏幕、点鼠标、操作软件。谷歌、OpenAI、DeepSeek 本周都在拼，是会说走向会做的分水岭。</p></div>
+      <div class="term-item" id="2026-12-15-nw-1"><button class="star-btn" data-key="2026-12-15-nw-1" aria-label="关注这条">☆</button><h4>FDE（前线部署工程师）</h4><p>驻场客户现场、亲手把 AI 系统装进其业务并跑通的工程师，不只是出方案。甲骨文裁员后正专招，全行业已有 911 个在招。</p></div>
+    </div>
+  </section>
+    <div class="filter-bar"><span class="filter-label">招聘关联度</span><button class="filter-chip active" data-filter="all">全部</button><button class="filter-chip" data-filter="hi">🔴 高</button><button class="filter-chip" data-filter="mid">🟡 中</button><button class="filter-chip" data-filter="low">⚪ 低</button></div>
+  <section class="section sec-topic">
+    <div class="sec-head">
+      <span class="sec-num sec-num-2">02</span>
+      <h2 class="sec-title">智能体拿到了操作真实世界的手</h2>
+    </div>
+    <div class="cards-grid">
+      <article class="card" id="2026-12-15-t0-0" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t0-0" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> 谷歌 — 发布消费级个人智能体 Gemini Agent，能打电话、下单、结账。12 月 15 日谷歌推出 Gemini Agent，驻留全新「智能体」标签页，打通日历、Gmail、云端硬盘：可调研商品、追踪优惠、经通用商务协议（UCP）下单结账，借助新语音模型还能代打电话查库存、问报价、约服务并给任务摘要；用户锁屏后仍在后台干活、有进展再通知。依托新连接器还能读取短信、起草回复。面向美国、加拿大、澳大利亚、韩国所有用户免费开放，覆盖安卓、iOS、网页、macOS、Windows。口径提示：功能与开放范围为谷歌官宣。对 TME 招聘的一句：当智能体能替人跑完一整条流程，流程设计岗的价值要往「定授权边界」上移。</h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261215A04VSR00" target="_blank" rel="noopener">news.qq.com</a> ｜ <a href="https://news.qq.com/rain/a/20261215A01PGP00" target="_blank" rel="noopener">news.qq.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-1" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t0-1" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> OpenAI — 推出语音操控电脑的 Skydive，比现有电脑操作快 17 至 26 倍。12 月 15 日奥特曼带队直播发布 Skydive，几乎重建了「电脑操作」整套技术栈：动动嘴就能让它开浏览器、写邮件、排窗口、滚消息，话没说完第一步就已执行。默认提速 17 倍、最高 26 倍；OSWorld 2.1 基准里人类平均 1.6 小时的任务约 2 分钟完成。背后的模型是 GPT-6.1 Terra、并非最强旗舰。即日起在 macOS 与桌面端向 Pro 档及全球 Business Premium 用户开放，不含欧洲经济区、英国、瑞士。口径提示：速度与技术细节为厂商口径。对 TME 招聘的一句：会操作软件不再是稀缺技能，能判断「该不该让它动手」才是。</h4>
+        <p>来源：<a href="https://36kr.com/p/4112666091177474" target="_blank" rel="noopener">36kr.com</a> ｜ <a href="https://wallstreetcn.com/articles/3788090" target="_blank" rel="noopener">wallstreetcn.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-2" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t0-2" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> 字节跳动 — 发布 3D 生成大模型 Seed3D 3.0，精细度够进生产管线。12 月 14 日字节 Seed 团队发布 Seed3D 3.0，最高支持 4K 几何分辨率、8K 纹理分辨率，新增多视图参考生成与部件级精修，针对「局部改、反复调」的真实工作流增强可控性；生成的模型已能用于物理仿真，支持机器人开合、旋拧等交互。目前已在即梦上线，后续在火山引擎提供接口。口径提示：能力来自官方发布，下游衔接效果待实际反馈。对 TME 招聘的一句：3D 生成从演示走向可用，内容岗要会定标准、会验资产，而不是只按按钮。</h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261215A04PSK00" target="_blank" rel="noopener">news.qq.com</a> ｜ <a href="https://news.qq.com/rain/a/20261215A075UV00" target="_blank" rel="noopener">news.qq.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-3" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t0-3" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> DeepSeek — V4.1-Flash-1214 上线，强化电脑操作能力。12 月 14 日 DeepSeek 宣布 V4.1 Flash 迭代至 V4.1-Flash-1214，通过英伟达与昇腾 950DT 联合训练，重点强化自主使用电脑执行长程复杂任务的能力，并新增并行工具调用缩短端到端耗时；官方网页端、应用与接口已同步切换，调用方式和价格不变。口径提示：联合训练的分工与昇腾承担比例官方未披露，性能属厂商口径。对 TME 招聘的一句：国产算力路线多一手准备，相关适配与评测岗位值得提前建库。</h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261215A04PSK00" target="_blank" rel="noopener">news.qq.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-4" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t0-4" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> 腾讯混元 — 发布语音识别模型 Hy ASR 3.0，已上线腾讯音乐等平台。12 月 14 日腾讯混元发布 Hy ASR 3.0，基于 Hy3 大模型构建，支持官话、粤语、闽语等 9 大汉语方言大区识别，引入分档热词增强机制，高召回档下个性化词汇召回率绝对提升 20%；在 24 个公开测试集中，中英粤及方言汇总错误率均为参评模型最低。目前已上线元宝、腾讯云、腾讯音乐等平台。口径提示：评测成绩为厂商口径。对 TME 招聘的一句：语音与方言能力进了自家音乐场景，内容审核、歌词与播客岗的工具链又会换一轮。</h4>
+        <p>来源：<a href="https://www.startrise.io/models/tencent" target="_blank" rel="noopener">www.startrise.io</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-5" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t0-5" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> Suno — 推出 v6.1 与 v6.1-wild，人声更干净、分轨串音更少。12 月 15 日 Suno 向订阅用户推送 v6.1，基于与华纳、BMG、Believe 合作开发的 v6 构建：针对长歌曲音质下滑做了稳定性优化，人声发音更清晰、乐器更有力，分轨分离更干净、人声与乐器串音更少，便于导入工作室软件继续打磨；同时能理解更长的提示词、改进 MIDI 条件控制、方括号制作指令执行更到位。v6.1-wild 旋律更多变，适合朋克、极简实验等小众曲风。口径提示：改进描述来自厂商。对 TME 招聘的一句：分轨质量上去后，后期与二创的门槛再降，版权与品质判断更值钱。 <span class="music-badge">🎵</span></h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261215A018V000" target="_blank" rel="noopener">news.qq.com</a> ｜ <a href="https://www.dizy.ai/ai-music-news" target="_blank" rel="noopener">www.dizy.ai</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t0-6" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t0-6" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> OpenAI — 再谈超级智能风险，称宁可接受更慢的进步。12 月 15 日 OpenAI 对齐研究负责人 Kai Chen 与公司联名发文，警告随着能力提升，人类可能逐渐丧失独立判断、沦为更高效系统的依附者，主张保留人类问责、让递归式自我改进始终处于人类主导，必要时接受更慢、效率更低的系统。口径提示：就在三天前 OpenAI 刚发布能自主工作超 24 小时的 Astra，其工具违规率由上一代 17.4% 升至 29.3%；公司计划 2028 年 3 月实现自动化研究员目标。对 TME 招聘的一句：一边加速一边喊慢，安全、评测与治理岗的职责会越来越具体。</h4>
+        <p>来源：<a href="https://so.html5.qq.com/page/real/search_news?docid=70000021_5506b20838779452" target="_blank" rel="noopener">so.html5.qq.com</a></p>
+        
+      </article>
+    </div>
+  </section>
+  <section class="section sec-topic">
+    <div class="sec-head">
+      <span class="sec-num sec-num-3">03</span>
+      <h2 class="sec-title">账本被摊开：算力订单、估值与音乐版权</h2>
+    </div>
+    <div class="cards-grid">
+      <article class="card" id="2026-12-15-t1-0" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t1-0" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> 甲骨文 — 季度营收增 38%，云基础设施暴涨 146%，宣布 2030 财年前不再融资。美东时间 12 月 14 日盘后，甲骨文公布 2027 财年第二季度业绩：营收 221 亿美元、同比增 38%，云基础设施收入 100 亿美元、同比暴涨 146%，本季新签云基础设施合同 420 亿美元、客户含谷歌与 Meta；期末剩余履约义务 6380 亿美元。因算力提前交付，自由现金流为负 244 亿美元，公司在财报会上称 2027 至 2030 财年扩张资金已全部就位、2030 财年前不再新增融资。口径提示：RPO 环比下滑源于美国半导体新规剔除部分合同。对 TME 的一句：算力订单越集中，越要看客户结构与现金流兑现，人才扩张节奏同理。</h4>
+        <p>来源：<a href="https://www.cls.cn/detail/2562264" target="_blank" rel="noopener">www.cls.cn</a> ｜ <a href="https://finance.ifeng.com/c/8yrxg6SZQ6O" target="_blank" rel="noopener">finance.ifeng.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t1-1" data-rel="low">
+        <button class="star-btn" data-key="2026-12-15-t1-1" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-low" title="招聘关联度：low">⚪</span> Perplexity — 完成新一轮融资估值 350 亿美元，英伟达参投。12 月 15 日 Perplexity 首席执行官斯里尼瓦什披露，公司最新一轮融资以 350 亿美元估值完成、英伟达参与投资，未披露金额；较 2025 年 9 月 200 亿美元估值大幅跃升。他同时给出运营数据：营收同比增长 4.5 倍、现金消耗降 47%、毛利率提升 19 个百分点至超 50%，企业业务占营收 48%、客户含 52 家财富 100 强，今年处理超千万亿词元、其中 74% 来自智能体任务，正从答案引擎转向工作智能体。口径提示：数据为公司自述。对 TME 的一句：算力厂商绑定应用公司的投资越来越多，竞对研究要把股东背景一起看。</h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261215A0430O00" target="_blank" rel="noopener">news.qq.com</a> ｜ <a href="https://www.techflowpost.com/en-US/newsletter/149732/perplexity-35-billion-valuation-revenue-4-5x" target="_blank" rel="noopener">www.techflowpost.com</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t1-2" data-rel="low">
+        <button class="star-btn" data-key="2026-12-15-t1-2" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-low" title="招聘关联度：low">⚪</span> 英伟达 — 美银下调目标价 36% 至 180 美元，定制芯片与新云融资成隐忧。12 月 15 日美国银行将英伟达目标价从 280 美元大幅下调约 36% 至 180 美元，仍维持买入评级，理由包括管理层与财报审查待消化、定制芯片抢占份额风险上升、新云厂商融资缩减可能拖累增长；此前 StoneX 也把目标价从 270 降至 200 美元，起因是英伟达把 Vera Rubin 系统改为向部分区域云服务商出租而非出售。当日股价微跌 0.37%，已抹去黄仁勋回归以来涨幅。对 TME 的一句：芯片供给与融资节奏连着算力成本，做工具预算要留波动余量。</h4>
+        <p>来源：<a href="https://www.cls.cn/detail/2562112" target="_blank" rel="noopener">www.cls.cn</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t1-3" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t1-3" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> 新西兰 — 今天起把纯 AI 歌曲挡在官方榜单外。新西兰唱片业 12 月 10 日宣布、12 月 14 日起生效：入榜录音须以人类创作为主、无刷榜、不违法，纯 AI 生成的人声或关键乐器段落不得入榜，AI 辅助制作仍可；违规录音可被追溯移榜、调整名次、撤销认证甚至收回冠军，也不得参加新西兰音乐奖。规则几乎照搬澳大利亚 ARIA 今年 8 月的做法，均采用国际唱片业协会框架。口径提示：为榜单资格规则，不影响平台传播。对 TME 的一句：榜单开始按「人类投入」划线，内容运营要能说清一首歌里人和机器各做了什么。 <span class="music-badge">🎵</span></h4>
+        <p>来源：<a href="https://upcomingsounds.com/blog/en-au/nz-ai-chart-rules-follow-australia" target="_blank" rel="noopener">upcomingsounds.com</a> ｜ <a href="https://www.dizy.ai/ai-music-news" target="_blank" rel="noopener">www.dizy.ai</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t1-4" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t1-4" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> 版权战 — 人民网锐评 AI 翻唱，谷建芬案已获法院立案。12 月 15 日人民网刊发锐评，指出 AI 翻唱不能成为版权保护的灰色地带，生成内容只要用了原作品独创的旋律歌词就可能涉及复制权、改编权、信息网络传播权，未经许可模仿特定歌手音色还可能侵害声音权益，平台不能一边靠 AI 音乐引流一边把风险全推给用户。同日报道显示，91 岁谷建芬作品被擅用于 AI 翻唱已在深圳宝安法院立案。口径提示：本期为 12 月 15 日评论与立案进展，维权背景此前已收录，案件尚未判决。对 TME 的一句：授权链与声音权益正被写成规则，内容岗要懂哪些能用、哪些必须授权。 <span class="music-badge">🎵</span></h4>
+        <p>来源：<a href="https://opinion.people.com.cn/n1/2026/1215/c436867-40851669.html" target="_blank" rel="noopener">opinion.people.com.cn</a> ｜ <a href="https://news.qq.com/rain/a/20261215A0574300" target="_blank" rel="noopener">news.qq.com</a></p>
+        
+      </article>
+    </div>
+  </section>
+  <section class="section sec-topic">
+    <div class="sec-head">
+      <span class="sec-num sec-num-4">04</span>
+      <h2 class="sec-title">组织与人才：岗位被重排到客户现场</h2>
+    </div>
+    <div class="cards-grid">
+      <article class="card" id="2026-12-15-t2-0" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t2-0" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> 甲骨文 — 裁员约 13% 后专招「前线部署工程师」。甲骨文今年启动裁员后员工总数缩减约 13%，伴随 18 亿美元重组开支、并加速为 OpenAI 与 Meta 构建数据中心。首席执行官 Mike Sicilia 表示，裁员前会评估员工能否培训转岗、哪些职能可自动化提效，下一步重点招聘能进驻客户现场的「前线部署工程师」，直接协助客户部署 AI 系统、调整业务应用；他称 AI 浪潮已改变企业对人力规模的传统认知，不存在放之四海皆准的「理想员工数」。口径提示：裁员与招聘规模为公司口径。对 TME 招聘的一句：裁员与新增岗位往往同时发生，做人才规划要按能力拆、别只看总人数。</h4>
+        <p>来源：<a href="https://news.qq.com/rain/a/20261214A069ZR00" target="_blank" rel="noopener">news.qq.com</a> ｜ <a href="https://www.guancha.cn/CaiJing/2026_12_14_912291.shtml" target="_blank" rel="noopener">www.guancha.cn</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t2-1" data-rel="hi">
+        <button class="star-btn" data-key="2026-12-15-t2-1" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-hi" title="招聘关联度：hi">🔴</span> FDE 成新热岗 — 全行业 911 个在招、腾讯字节均在列。据 12 月 15 日更新的招聘数据，前线部署工程师（FDE）已有 204 家公司在招、共 911 个岗位，其中近 30 天新发 230 个，24% 支持远程；在招最多的有亚马逊旗下云部门 89 个、Palantir 88 个、Databricks 80 个、OpenAI 43 个，字节跳动 22 个、腾讯 10 个，Anthropic 标注年薪约 30 万至 36.3 万美元。该岗位要驻场客户现场 25% 至 50% 的时间，亲自写生产代码并对线上结果负责。口径提示：岗位数为招聘站点统计，与官方编制口径不同。对 TME 招聘的一句：这类「懂技术又能对齐客户」的复合岗正在放量，值得单独建人才画像。</h4>
+        <p>来源：<a href="https://fdetimes.net/zh/forward-deployed-engineer" target="_blank" rel="noopener">fdetimes.net</a> ｜ <a href="https://fdetimes.net/zh/companies" target="_blank" rel="noopener">fdetimes.net</a></p>
+        
+      </article>
+      <article class="card" id="2026-12-15-t2-2" data-rel="mid">
+        <button class="star-btn" data-key="2026-12-15-t2-2" aria-label="关注这条">☆</button>
+        <h4><span class="rel rel-mid" title="招聘关联度：mid">🟡</span> 字节 — 推职能化重排，模型、算力与人才版图重新校准。12 月 15 日有分析指出，字节 CEO 梁汝波在全员信中把组织「折中」状态重新校准、回归职能化：把抖音、TikTok、头条、番茄小说、红果短剧的产品战略、研发、算法团队整合上移，新设「产品战略」部门统筹；算法与工程研发统筹权向集团中枢集中，追求跨产品复用。AI 大模型部门提级、由梁汝波兼任负责人，多名核心负责人直接向其汇报。口径提示：本期为 12 月 15 日对既有多轮调整的集中梳理，非当日新发任命。对 TME 招聘的一句：把重复建设的团队收成共享底座时，岗位会向中台与复用能力集中。</h4>
+        <p>来源：<a href="https://stock.hexun.com/2026-12-15/225423193.html" target="_blank" rel="noopener">stock.hexun.com</a></p>
+        
+      </article>
+    </div>
+  </section>
+    <section class="section sec-think">
+    <div class="sec-head">
+      <span class="sec-num sec-num-5">05</span>
+      <h2 class="sec-title">招聘今日可行动</h2>
+    </div>
+    <blockquote class="thinking">
+      <p>今天连起来看，是智能体拿到了「操作真实世界的手」：谷歌 Gemini Agent 会打电话结账、OpenAI Skydive 语音操控电脑提速 26 倍、DeepSeek 强化电脑操作；另一头，甲骨文裁掉约 13% 的人后专招前线部署工程师，FDE 成了全行业 911 个在招的新热岗。一边是 AI 接管执行，一边是岗位被重排到客户现场。</p><p>当「会操作软件」这件事被智能体接管，我们招人时该看的还是「会不会用工具」，还是该改成「能不能定义目标、把系统装进业务并对结果负责」——你的岗位画像，更新到哪一步了？</p><p>🔗 完整版：https://chloee926.github.io/ai-daily/2026-12-15.html</p>
+    </blockquote>
+  </section>
+
+
+  <div class="watermark">TME 招聘 HR 出品 &middot; ChloeCao</div>
+</div>
+
+<script>
+(function () {
+  var saved = localStorage.getItem('ai-daily-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  updateThemeGlyph();
+  refreshStarUI();
+})();
+
+function updateThemeGlyph() {
+  var root = document.documentElement;
+  var cur = root.getAttribute('data-theme');
+  if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) btn.textContent = cur === 'dark' ? '🌙' : '☀';
+}
+
+function toggleTheme() {
+  var root = document.documentElement;
+  var cur = root.getAttribute('data-theme');
+  var next = cur === 'dark' ? 'light' : 'dark';
+  if (!cur) next = window.matchMedia('(prefers-color-scheme: light)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('ai-daily-theme', next);
+  updateThemeGlyph();
+  var btn = document.querySelector('.theme-toggle');
+  if (btn) {
+    var d = (parseInt(btn.getAttribute('data-deg') || '0', 10) + 180);
+    btn.setAttribute('data-deg', d);
+    btn.style.transform = 'rotate(' + d + 'deg)';
+  }
+}
+
+window.addEventListener('scroll', function () {
+  var h = document.documentElement;
+  var scrolled = h.scrollTop || document.body.scrollTop;
+  var height = h.scrollHeight - h.clientHeight;
+  var pct = height > 0 ? (scrolled / height) * 100 : 0;
+  var bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = pct + '%';
+}, { passive: true });
+
+var STAR_KEY = 'ai-daily-stars';
+function getStars() { try { return JSON.parse(localStorage.getItem(STAR_KEY) || '{}'); } catch (e) { return {}; } }
+function setStars(o) { localStorage.setItem(STAR_KEY, JSON.stringify(o)); }
+function refreshStarUI() {
+  var stars = getStars(); var n = 0;
+  document.querySelectorAll('.star-btn').forEach(function (b) {
+    var k = b.getAttribute('data-key'); var on = !!stars[k];
+    b.textContent = on ? '★' : '☆'; b.classList.toggle('on', on); if (on) n++;
+  });
+  var c = document.getElementById('starCount'); if (c) c.textContent = n;
+}
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.star-btn') : null;
+  if (!btn) return;
+  var k = btn.getAttribute('data-key'); var stars = getStars();
+  if (stars[k]) {
+    delete stars[k];
+  } else {
+    var card = btn.closest('.card, .new-term, .term-item');
+    var titleEl = card ? card.querySelector('h3, h4') : null;
+    var title = titleEl ? titleEl.textContent.trim() : k;
+    var bodyEl = card ? card.querySelector('p') : null;
+    var body = bodyEl ? bodyEl.textContent.trim() : '';
+    var relEl = card ? card.querySelector('.rel') : null;
+    var rel = relEl ? (relEl.getAttribute('title') || '').replace('招聘关联度：','') : 'low';
+    var music = card ? !!card.querySelector('.music-badge') : false;
+    stars[k] = { title: title, body: body, rel: rel, music: music };
+  }
+  setStars(stars); refreshStarUI();
+  btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+});
+
+document.addEventListener('click', function (e) {
+  var chip = e.target.closest ? e.target.closest('.filter-chip') : null;
+  if (!chip) return;
+  var f = chip.getAttribute('data-filter');
+  document.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+  document.querySelectorAll('.card[data-rel]').forEach(function (card) {
+    if (f === 'all' || card.getAttribute('data-rel') === f) card.classList.remove('dim');
+    else card.classList.add('dim');
+  });
+});
+</script>
+</body>
+</html>
